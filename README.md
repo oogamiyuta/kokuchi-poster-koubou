@@ -26,10 +26,13 @@ Windows向けツール(VB.NET / WinForms、.NET 10)。
 - クラッシュログ保存と、個人情報を含まない診断情報の書き出し
 
 サンプル画像(ポップの実出力)は [docs/samples/](docs/samples/) にある。
+ビルド済みzipは [Releases](https://github.com/oogamiyuta/kokuchi-poster-koubou/releases) から入手できる。
 
 ## 有料版との違い
 
-有料版「告知ポスター工房 Pro」はBOOTHで980円で販売する。
+有料版「告知ポスター工房 Pro」はBOOTHで980円で販売中。
+https://yuta-vtuber.booth.pm/items/9386656
+
 無料版で十分使えるが、以下の機能は有料版のみ。
 
 | 機能 | 無料版 | 有料版 Pro(980円) |

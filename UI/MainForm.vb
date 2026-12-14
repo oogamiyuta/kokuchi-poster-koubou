@@ -101,8 +101,9 @@ Public Class MainForm
         AddRow(table, "", exportOne)
         Dim proNote As New Label With {
             .Text = "全サイズ一括書き出し・追加テンプレート・複数プリセットは" &
-                    "有料版「告知ポスター工房 Pro」(980円、BOOTH)で利用できます。",
-            .AutoSize = False, .Height = 44}
+                    "有料版「告知ポスター工房 Pro」(980円、BOOTH)で利用できます。" & vbLf &
+                    "https://yuta-vtuber.booth.pm/items/9386656",
+            .AutoSize = False, .Height = 60}
         AddRow(table, "", proNote)
 
         Dim presetRow As New FlowLayoutPanel With {.AutoSize = True}
@@ -217,6 +218,7 @@ Public Class MainForm
                 If _templateBox.SelectedIndex > 0 Then
                     MessageBox.Show(
                         "このテンプレートは有料版「告知ポスター工房 Pro」(980円、BOOTH)で利用できます。" & vbLf &
+                        "https://yuta-vtuber.booth.pm/items/9386656" & vbLf &
                         "無料版ではポップテンプレートのみ使えます。",
                         "有料版の機能", MessageBoxButtons.OK, MessageBoxIcon.Information)
                     _updating = True
