@@ -1,0 +1,18 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+
+# selftest出力(サンプル画像・ログは成果物として別途保管する)
+selftest-output/
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# 配布物・発行出力
+publish/
+*.zip
