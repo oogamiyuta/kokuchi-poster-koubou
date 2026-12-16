@@ -305,7 +305,10 @@ Public Class MainForm
             Dim bmp As System.Drawing.Bitmap
             If _phonePreviewCheck.Checked Then
                 ' 実寸に近い縮小表示で読みやすさを確認する(拡大表示しない)
-                bmp = PreviewGuide.CreatePhonePreview(model, spec, _guideCheck.Checked)
+                Dim fitWidth = PreviewGuide.FitPhoneWidth(
+                    spec, _preview.ClientSize.Width, _preview.ClientSize.Height)
+                bmp = PreviewGuide.CreatePhonePreview(model, spec, _guideCheck.Checked,
+                                                      fitWidth)
                 _preview.SizeMode = PictureBoxSizeMode.CenterImage
             ElseIf _guideCheck.Checked Then
                 Using full = TemplateRenderer.Render(model, spec.Width, spec.Height)

@@ -634,6 +634,13 @@ Public Module SelfTestRunner
                                      Dim portrait = PreviewGuide.PhoneDisplaySize(ExportSizes.All(3))
                                      CheckEqual("縦長も幅360", 360, portrait.Width)
                                      Check("縦長は高さ>幅", portrait.Height > portrait.Width)
+                                     Dim fitW = PreviewGuide.FitPhoneWidth(
+                                         ExportSizes.All(3), 800, 300)
+                                     Check("縦長は枠の高さに収まる幅へ絞る",
+                                           PreviewGuide.PhoneDisplaySize(
+                                               ExportSizes.All(3), fitW).Height <= 300)
+                                     CheckEqual("横長は360のまま", 360,
+                                                PreviewGuide.FitPhoneWidth(spec, 800, 600))
 
                                      Dim guides = PreviewGuide.GuideRects(spec)
                                      Check("ガイドが2件以上", guides.Count >= 2)

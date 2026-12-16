@@ -31,6 +31,24 @@ Public Module PreviewGuide
         Return New Size(w, h)
     End Function
 
+
+    ''' <summary>
+    ''' プレビュー枠(viewport)へ全体が収まるスマホ表示幅。
+    ''' 既定360pxを上限に、縦長画像が枠の高さを超える場合は幅を絞る。
+    ''' </summary>
+    Public Function FitPhoneWidth(spec As ImageSizeSpec,
+                                  viewportWidth As Integer,
+                                  viewportHeight As Integer,
+                                  Optional phoneWidth As Integer = DefaultPhoneWidth) As Integer
+        Dim w = Math.Max(1, phoneWidth)
+        If viewportWidth > 0 Then w = Math.Min(w, viewportWidth)
+        If viewportHeight > 0 AndAlso spec.Width > 0 Then
+            Dim maxByHeight = CInt(Math.Floor(viewportHeight * spec.Width / CDbl(spec.Height)))
+            w = Math.Min(w, Math.Max(1, maxByHeight))
+        End If
+        Return Math.Max(1, w)
+    End Function
+
     ''' <summary>
     ''' 表示範囲ガイドの一覧。
     ''' - 安全範囲: 四辺5%内側。文字・ロゴはこの内側に置く目安
