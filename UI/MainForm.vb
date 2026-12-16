@@ -24,6 +24,8 @@ Public Class MainForm
     Private ReadOnly _templateBox As New ComboBox With {.DropDownStyle = ComboBoxStyle.DropDownList}
     Private ReadOnly _verticalCheck As New CheckBox With {.Text = "縦書き見出し(右端の帯)"}
     Private ReadOnly _previewSizeBox As New ComboBox With {.DropDownStyle = ComboBoxStyle.DropDownList}
+    Private ReadOnly _phonePreviewCheck As New CheckBox With {.Text = "スマホ縮小プレビュー(幅360px)"}
+    Private ReadOnly _guideCheck As New CheckBox With {.Text = "表示範囲ガイドを表示"}
     Private ReadOnly _preview As New PictureBox With {
         .SizeMode = PictureBoxSizeMode.Zoom, .BackColor = Color.FromArgb(45, 45, 50)}
     Private ReadOnly _xPostBox As New TextBox With {
@@ -95,6 +97,8 @@ Public Class MainForm
         AddRow(table, "テンプレート", _templateBox)
         AddRow(table, "", _verticalCheck)
         AddRow(table, "プレビュー", _previewSizeBox)
+        AddRow(table, "", _phonePreviewCheck)
+        AddRow(table, "", _guideCheck)
 
         Dim exportOne As New Button With {.Text = "このサイズでPNG保存", .Height = 36}
         AddHandler exportOne.Click, AddressOf OnExportOne
@@ -213,6 +217,8 @@ Public Class MainForm
         AddHandler _datePicker.ValueChanged, schedule
         AddHandler _verticalCheck.CheckedChanged, schedule
         AddHandler _previewSizeBox.SelectedIndexChanged, schedule
+        AddHandler _phonePreviewCheck.CheckedChanged, schedule
+        AddHandler _guideCheck.CheckedChanged, schedule
         AddHandler _templateBox.SelectedIndexChanged,
             Sub()
                 If _templateBox.SelectedIndex > 0 Then
@@ -296,7 +302,20 @@ Public Class MainForm
 
         Dim spec = ExportSizes.All(Math.Max(0, _previewSizeBox.SelectedIndex))
         Try
-            Dim bmp = TemplateRenderer.Render(model, spec.Width, spec.Height)
+            Dim bmp As System.Drawing.Bitmap
+            If _phonePreviewCheck.Checked Then
+                ' 実寸に近い縮小表示で読みやすさを確認する(拡大表示しない)
+                bmp = PreviewGuide.CreatePhonePreview(model, spec, _guideCheck.Checked)
+                _preview.SizeMode = PictureBoxSizeMode.CenterImage
+            ElseIf _guideCheck.Checked Then
+                Using full = TemplateRenderer.Render(model, spec.Width, spec.Height)
+                    bmp = PreviewGuide.DrawGuides(full, spec)
+                End Using
+                _preview.SizeMode = PictureBoxSizeMode.Zoom
+            Else
+                bmp = TemplateRenderer.Render(model, spec.Width, spec.Height)
+                _preview.SizeMode = PictureBoxSizeMode.Zoom
+            End If
             Dim old = _preview.Image
             _preview.Image = bmp
             If old IsNot Nothing Then old.Dispose()
