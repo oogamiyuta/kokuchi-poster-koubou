@@ -37,6 +37,7 @@ Public Module SelfTestRunner
             TestImagesPopAllSizes()
             TestEdgeCases()
             TestExportOverwrite()
+            TestPreviewGuide()
             GenerateShowcaseSamples()
         Catch ex As Exception
             Record("selftest全体の実行", False, $"予期しない例外: {ex.GetType().Name}: {ex.Message}")
@@ -622,4 +623,67 @@ Public Module SelfTestRunner
                                    Directory.GetFiles(_samplesDir, "showcase_*.png").Length >= 3)
                                End Sub)
     End Sub
+    ' ---------------- スマホ縮小プレビュー・表示範囲ガイド(decision16) ----------------
+
+    Private Sub TestPreviewGuide()
+        RunCase("スマホ縮小プレビューと表示範囲ガイド", Sub()
+                                     Dim spec = ExportSizes.All(0) ' 1280x720
+                                     Dim size = PreviewGuide.PhoneDisplaySize(spec)
+                                     CheckEqual("スマホ表示幅は360", 360, size.Width)
+                                     CheckEqual("スマホ表示高さは比率維持", 202, size.Height)
+                                     Dim portrait = PreviewGuide.PhoneDisplaySize(ExportSizes.All(3))
+                                     CheckEqual("縦長も幅360", 360, portrait.Width)
+                                     Check("縦長は高さ>幅", portrait.Height > portrait.Width)
+                                     Dim fitW = PreviewGuide.FitPhoneWidth(
+                                         ExportSizes.All(3), 800, 300)
+                                     Check("縦長は枠の高さに収まる幅へ絞る",
+                                           PreviewGuide.PhoneDisplaySize(
+                                               ExportSizes.All(3), fitW).Height <= 300)
+                                     CheckEqual("横長は360のまま", 360,
+                                                PreviewGuide.FitPhoneWidth(spec, 800, 600))
+
+                                     Dim guides = PreviewGuide.GuideRects(spec)
+                                     Check("ガイドが2件以上", guides.Count >= 2)
+                                     For Each guide In guides
+                                         Check($"ガイド「{guide.Label}」が画像内",
+                                               guide.Rect.X >= 0 AndAlso guide.Rect.Y >= 0 AndAlso
+                                               guide.Rect.Right <= spec.Width + 0.5F AndAlso
+                                               guide.Rect.Bottom <= spec.Height + 0.5F)
+                                     Next
+                                     Dim safe = guides(0).Rect
+                                     Check("安全範囲は5%内側",
+                                           Math.Abs(safe.X - spec.Width * 0.05F) < 1.0F)
+                                     Dim portraitGuides = PreviewGuide.GuideRects(ExportSizes.All(3))
+                                     Check("縦長には16:9中央ガイドがある",
+                                           portraitGuides.Any(Function(g) g.Label.Contains("16:9")))
+
+                                     Using phone = PreviewGuide.CreatePhonePreview(
+                                         SampleModel(), spec, withGuides:=True)
+                                         CheckEqual("スマホプレビュー幅", 360, phone.Width)
+                                         CheckEqual("スマホプレビュー高さ", 202, phone.Height)
+                                         phone.Save(Path.Combine(_samplesDir,
+                                                                 "phone_preview_360.png"),
+                                                    ImageFormat.Png)
+                                     End Using
+                                     Using full = TemplateRenderer.Render(SampleModel(),
+                                                                          spec.Width, spec.Height)
+                                         Using guided = PreviewGuide.DrawGuides(full, spec)
+                                             Check("ガイド描画で寸法不変",
+                                                   guided.Width = spec.Width AndAlso
+                                                   guided.Height = spec.Height)
+                                             ' 安全範囲の左辺(x=64)付近にガイド色がある
+                                             Dim foundGuideColor As Boolean = False
+                                             For y As Integer = 0 To guided.Height - 1 Step 4
+                                                 Dim c = guided.GetPixel(64, y)
+                                                 If c.G > 150 AndAlso c.R < 80 Then
+                                                     foundGuideColor = True
+                                                     Exit For
+                                                 End If
+                                             Next
+                                             Check("ガイド線が描かれている", foundGuideColor)
+                                         End Using
+                                     End Using
+                                 End Sub)
+    End Sub
+
 End Module
