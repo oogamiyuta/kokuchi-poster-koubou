@@ -1,5 +1,12 @@
 # 告知ポスター工房(無料版)
 
+[![Latest Release](https://img.shields.io/github/v/release/oogamiyuta/kokuchi-poster-koubou?label=release)](https://github.com/oogamiyuta/kokuchi-poster-koubou/releases)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+[![BOOTH](https://img.shields.io/badge/BOOTH-Pro%20980%E5%86%86-fc4d50.svg)](https://yuta-vtuber.booth.pm/items/9386656)
+
+無料版のダウンロードは [Releases](https://github.com/oogamiyuta/kokuchi-poster-koubou/releases) から。全4サイズ一括書き出し・テンプレート3種・複数プリセットの有料版Pro (980円) は [BOOTH](https://yuta-vtuber.booth.pm/items/9386656) で販売中です。
+
+
 1回の入力で、単発配信の告知画像+X/Discord投稿文を生成する
 Windows向けツール(VB.NET / WinForms、.NET 10)。
 
