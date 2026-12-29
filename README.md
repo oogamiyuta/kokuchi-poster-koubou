@@ -2,9 +2,9 @@
 
 [![Latest Release](https://img.shields.io/github/v/release/oogamiyuta/kokuchi-poster-koubou?label=release)](https://github.com/oogamiyuta/kokuchi-poster-koubou/releases)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
-[![BOOTH](https://img.shields.io/badge/BOOTH-Pro%20980%E5%86%86-fc4d50.svg)](https://yuta-vtuber.booth.pm/items/9386656)
+[![BOOTH](https://img.shields.io/badge/BOOTH-Pro%20980%E5%86%86-fc4d50.svg)](https://booth.pm/ja/items/9386656?utm_source=github&utm_medium=readme&utm_campaign=poster)
 
-無料版のダウンロードは [Releases](https://github.com/oogamiyuta/kokuchi-poster-koubou/releases) から。全4サイズ一括書き出し・テンプレート3種・複数プリセットの有料版Pro (980円) は [BOOTH](https://yuta-vtuber.booth.pm/items/9386656) で販売中です。
+無料版のダウンロードは [Releases](https://github.com/oogamiyuta/kokuchi-poster-koubou/releases) から。全4サイズ一括書き出し・テンプレート3種・複数プリセットの有料版Pro (980円) は [BOOTH](https://booth.pm/ja/items/9386656?utm_source=github&utm_medium=readme&utm_campaign=poster) で販売中です。
 
 
 1回の入力で、単発配信の告知画像+X/Discord投稿文を生成する
@@ -39,7 +39,7 @@ Windows向けツール(VB.NET / WinForms、.NET 10)。
 ## 有料版との違い
 
 有料版「告知ポスター工房 Pro」はBOOTHで980円で販売中。
-https://yuta-vtuber.booth.pm/items/9386656
+https://booth.pm/ja/items/9386656?utm_source=github&utm_medium=readme&utm_campaign=poster
 
 無料版で十分使えるが、以下の機能は有料版のみ。
 
@@ -91,3 +91,7 @@ Copyright (C) 2026 Kokuchi Poster Koubou contributors
   (生成画像はGPL-3.0の対象ではない)
 - 無保証。利用により生じた損害について作者は責任を負わない
 - 製品名「告知ポスター工房」とロゴはライセンス対象外(商標として留保)
+
+## セット（BOOTH）
+
+- 配信者セット（告知ポスター工房＋切り抜きマーカー＋字幕辞書工房、単品合計2,940円→1,980円、2027年1月5日まで）: https://booth.pm/ja/items/9402077?utm_source=github&utm_medium=readme&utm_campaign=set20270105
